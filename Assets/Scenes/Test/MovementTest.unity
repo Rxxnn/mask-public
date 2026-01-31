@@ -136,7 +136,8 @@ GameObject:
   - component: {fileID: 267464530}
   - component: {fileID: 267464535}
   - component: {fileID: 267464534}
-  m_Layer: 0
+  - component: {fileID: 267464536}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +183,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aac035afb25718c49985d31d3e66850f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraOffset: {x: 0, y: 1, z: -10}
 --- !u!114 &267464532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,7 +205,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  maxJumpCount: 2
 --- !u!4 &267464533
 Transform:
   m_ObjectHideFlags: 0
@@ -215,7 +214,7 @@ Transform:
   m_GameObject: {fileID: 267464529}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 2.49, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -296,6 +295,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &267464536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267464529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed9d661d0f975748a01d204a937b364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recordDuration: 3
+  recordInterval: 0.1
+  rewindKey: 114
+  ghostPrefab: {fileID: 9065941460224122133, guid: 6556d1402e778744483d0a07ac059238,
+    type: 3}
+  ghostDuration: 3
 --- !u!1 &460108046
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 878018446}
   - component: {fileID: 878018447}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -674,7 +691,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1246712588}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundCheckPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
