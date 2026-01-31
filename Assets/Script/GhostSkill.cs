@@ -87,7 +87,6 @@ public class GhostSkill : MonoBehaviour
         }
     }
 
-    // 时间倒放协程
     private void RewindTime()
     {
         isRewinding = true;

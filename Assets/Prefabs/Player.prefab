@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 738255673338490112}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: GroundCheckPoint
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 5737087468801626195}
   - component: {fileID: 7221201453478020163}
   - component: {fileID: 6981351639542918292}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 9044606891804681756}
   - component: {fileID: 2327829414837432753}
   - component: {fileID: 1389206402001733563}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
