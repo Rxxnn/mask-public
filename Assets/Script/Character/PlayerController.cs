@@ -4,21 +4,22 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private Vector3 cameraOffset = new Vector3(0, 1, -5);
+    // 删除 cameraOffset 变量
+    // 删除 CameraFollow 引用
+
     private PlayerCharacterMovement playerCharacter;
-    private CameraFollow cameraFollow;
 
     private void Start()
     {
         // 获取PlayerCharacter组件
         playerCharacter = GetComponent<PlayerCharacterMovement>();
+        
         if (playerCharacter == null)
         {
             Debug.LogError("PlayerCharacter component not found on the same GameObject!");
         }
 
-        // 创建相机跟随脚本
-        cameraFollow = CameraFollow.Create(transform, cameraOffset);
+        // 删除 CameraFollow.Create 调用，现在交给 Cinemachine 接管
     }
 
     private void Update()
@@ -30,12 +31,18 @@ public class PlayerController : MonoBehaviour
     {
         // 获取移动输入
         float moveInput = Input.GetAxisRaw("Horizontal");
-        playerCharacter.SetMoveInput(moveInput);
+        if (playerCharacter != null)
+        {
+            playerCharacter.SetMoveInput(moveInput);
+        }
 
         // 获取跳跃输入
         if (Input.GetButtonDown("Jump"))
         {
-            playerCharacter.SetJumpInput(true);
+            if (playerCharacter != null)
+            {
+                playerCharacter.SetJumpInput(true);
+            }
         }
     }
 }
