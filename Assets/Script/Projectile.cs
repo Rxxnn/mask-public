@@ -10,7 +10,7 @@ public enum ProjectileType
 public class Projectile : MonoBehaviour
 {
     [Header("基础属性")]
-    [SerializeField] private float speed = 5f;
+    [SerializeField] private float speed = 15f;
     [SerializeField] private float lifetime = 5f;
     [SerializeField] private int damage = 1;
     [SerializeField] private ProjectileType type = ProjectileType.Direct;
@@ -36,17 +36,26 @@ public class Projectile : MonoBehaviour
     {
         spawnTime = Time.time;
 
+        //***speed这里统一设置成15了
+        SetSpeed(15);
+
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) target = player.transform;
     }
 
     private void Update()
     {
-        if (Time.time - spawnTime > lifetime)
+         if (IsBelowScreen())
         {
             DestroyProjectile();
             return;
         }
+
+        if (Time.time - spawnTime > lifetime)
+    {
+        DestroyProjectile();
+        return;
+    }
 
         switch (type)
         {
@@ -61,6 +70,19 @@ public class Projectile : MonoBehaviour
                 break;
         }
     }
+
+    private bool IsBelowScreen()
+{
+    Camera cam = Camera.main;
+    if (cam == null) return false;
+
+    float bottomY = cam.transform.position.y - cam.orthographicSize;
+
+    // extraMargin：让子弹飞出屏幕再销毁
+    float extraMargin = 2f;
+
+    return transform.position.y < bottomY - extraMargin;
+}
 
     private void MoveDirect()
     {

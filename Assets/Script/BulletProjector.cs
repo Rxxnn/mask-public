@@ -8,7 +8,7 @@ public class BulletProjector : MonoBehaviour
 
     [Header("发射属性")]
     [SerializeField] private float fireRate = 0.5f;
-    [SerializeField] private float projectileSpeed = 5f;
+    [SerializeField] private float projectileSpeed = 10f;
     [SerializeField] private int projectileDamage = 1;
 
     [Header("螺旋属性")]

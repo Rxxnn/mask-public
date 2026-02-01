@@ -4,22 +4,23 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    // 删除 cameraOffset 变量
-    // 删除 CameraFollow 引用
-
     private PlayerCharacterMovement playerCharacter;
+    private PlayerAudio playerAudio; // ✅ ADDED
 
     private void Start()
     {
-        // 获取PlayerCharacter组件
         playerCharacter = GetComponent<PlayerCharacterMovement>();
-        
+        playerAudio = GetComponent<PlayerAudio>(); // ✅ ADDED
+
         if (playerCharacter == null)
         {
-            Debug.LogError("PlayerCharacter component not found on the same GameObject!");
+            Debug.LogError("PlayerCharacterMovement component not found on the same GameObject!");
         }
 
-        // 删除 CameraFollow.Create 调用，现在交给 Cinemachine 接管
+        if (playerAudio == null)
+        {
+            Debug.LogWarning("PlayerAudio not found on the same GameObject! (No sound will play)");
+        }
     }
 
     private void Update()
@@ -41,8 +42,9 @@ public class PlayerController : MonoBehaviour
         {
             if (playerCharacter != null)
             {
-                playerCharacter.SetJumpInput(true);
+                playerCharacter.SetJumpInput(true); // 只传递输入
             }
         }
+
     }
 }

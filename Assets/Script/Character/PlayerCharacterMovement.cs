@@ -18,6 +18,9 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     private bool isGrounded;
 
+    // ✅ ADDED: 让 PlayerController 或其他脚本能读到接地状态（可选）
+    public bool IsGrounded => isGrounded;
+
     // 组件引用
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -26,6 +29,17 @@ public class PlayerCharacterMovement : MonoBehaviour
     // 移动输入
     private float moveInput;
     private bool jumpInput;
+
+    // ✅ ADDED: 音效组件引用
+    private PlayerAudio playerAudio;
+
+    // ✅ ADDED: 落地检测（上一帧是否接地）
+    private bool wasGrounded;
+
+    // ✅ ADDED: 脚步声计时器 & 间隔（你可在 Inspector 调）
+    [Header("音效 - 脚步声")]
+    [SerializeField] private float footstepInterval = 0.25f; // 0.2~0.35 常见
+    private float footstepTimer = 0f;
 
     private void Start()
     {
@@ -38,6 +52,16 @@ public class PlayerCharacterMovement : MonoBehaviour
 
         rb.gravityScale = 0;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        // ✅ ADDED: 获取 PlayerAudio（如果没挂不会报错，只是不响）
+        playerAudio = GetComponent<PlayerAudio>();
+        if (playerAudio == null)
+        {
+            Debug.LogWarning("[PlayerCharacterMovement] PlayerAudio missing on Player. No SFX will play.");
+        }
+
+        // ✅ ADDED: 初始化 wasGrounded（避免开场落地音误触发）
+        wasGrounded = false;
     }
 
     private void Update()
@@ -48,10 +72,17 @@ public class PlayerCharacterMovement : MonoBehaviour
     private void FixedUpdate()
     {
         HandleGroundCheck();
+
+        // ✅ ADDED: 在处理移动/跳跃前做“落地事件检测”
+        HandleLandingSFX();   // ✅ ADDED
+
         HandleMovement();
         HandleGravity();
-        HandleJump(); // 跳跃逻辑在里面修改了
+        HandleJump();
         HandleFriction();
+
+        // ✅ ADDED: 脚步声（基于移动+接地）
+        HandleFootstepSFX();  // ✅ ADDED
     }
 
     private void UpdateAnimation()
@@ -85,25 +116,24 @@ public class PlayerCharacterMovement : MonoBehaviour
         }
     }
 
-    // ★★★ 这里是修复后的跳跃逻辑 ★★★
+    // ★★★ 跳跃逻辑 ★★★
     private void HandleJump()
     {
         if (jumpInput)
         {
-            // 只有在地面上才真正起跳
             if (isGrounded)
             {
                 rb.velocity = new Vector2(rb.velocity.x, 0); 
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 
                 if (anim != null) anim.SetTrigger("Jump");
-                
+
+                // ✅ ADDED: 真正起跳那一刻播放 Jump 音效（3个随机）
+                playerAudio?.PlayJump();
+
                 isGrounded = false; 
             }
 
-            // 无论是否起跳，只要处理过这个输入，就立刻重置。
-            // 这样如果你在空中按了，isGrounded 是 false，跳跃不执行，
-            // 但 jumpInput 依然会被设为 false。落地时就没有存留的指令了。
             jumpInput = false; 
         }
     }
@@ -131,6 +161,43 @@ public class PlayerCharacterMovement : MonoBehaviour
         if (!isGrounded)
         {
             rb.AddForce(Vector2.down * customGravity * Time.deltaTime, ForceMode2D.Force);
+        }
+    }
+
+    // ✅ ADDED: 落地音效（从空中 -> 落地 的瞬间触发一次）
+    private void HandleLandingSFX()
+    {
+        // wasGrounded: 上一帧是否接地
+        // isGrounded: 这一帧是否接地
+        if (!wasGrounded && isGrounded)
+        {
+            // 刚从空中落地
+            playerAudio?.PlayLanding();
+        }
+
+        wasGrounded = isGrounded;
+    }
+
+    // ✅ ADDED: 脚步声（在地面 + 有水平移动时，按间隔播放）
+    private void HandleFootstepSFX()
+    {
+        if (playerAudio == null) return;
+
+        // 用速度判断移动更稳（比 moveInput 更真实）
+        bool isMoving = Mathf.Abs(rb.velocity.x) > 0.1f;
+
+        if (isGrounded && isMoving)
+        {
+            footstepTimer += Time.fixedDeltaTime;
+            if (footstepTimer >= footstepInterval)
+            {
+                footstepTimer = 0f;
+                playerAudio.PlayFootstep(); // 6个轮播+不连续重复
+            }
+        }
+        else
+        {
+            footstepTimer = 0f;
         }
     }
 
