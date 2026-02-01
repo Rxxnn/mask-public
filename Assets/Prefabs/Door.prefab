@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d395f96f22c88fe4d875dc33bf3003bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerID: 
+  triggerID: 1
   openSprite: {fileID: 0}
   closedSprite: {fileID: 7482667652216324306, guid: 8286d6540f3e56149b2060546e9dadbd,
     type: 3}

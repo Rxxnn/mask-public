@@ -1,0 +1,4 @@
+repository "Scene2@tj_wechat_os_qy0_cdxj6m1r023t4_lxqgva4@cloud.cn"
+  path "/"
+    br "/main"
+    co "/main"
