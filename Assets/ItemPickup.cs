@@ -4,42 +4,47 @@ public class ItemPickup : MonoBehaviour
 {
     public enum ItemType
     {
-        UnlockSkill_GhostEye, // 解锁透视技能
+        UnlockSkill_GhostEye,   // 解锁灵视 (Q)
+        UnlockSkill_TimeRewind  // 解锁时光幻影 (R)
     }
 
     [Header("道具设置")]
     public ItemType itemType;
     
     [Header("如果类型是过场动画")]
-    public string cutsceneID; // 比如 "Level1_Intro"
+    public string cutsceneID; 
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // 检查是不是玩家撞到了道具
         if (other.CompareTag("Player"))
         {
+            Debug.Log($"捡到了道具: {itemType}");
             TriggerEffect(other.gameObject);
-            
-            // 拾取后销毁道具自己
             Destroy(gameObject);
         }
     }
 
-    private void TriggerEffect(GameObject player)
+    private void TriggerEffect(GameObject playerObj)
     {
-        // 获取玩家身上的技能管理器
-        PlayerSkillManager skillManager = player.GetComponent<PlayerSkillManager>();
+        // 尝试获取玩家身上的管理器（包括父物体，防止层级结构导致找不到）
+        PlayerSkillManager skillManager = playerObj.GetComponent<PlayerSkillManager>();
+        if (skillManager == null) skillManager = playerObj.GetComponentInParent<PlayerSkillManager>();
+
+        if (skillManager == null)
+        {
+            Debug.LogError("捡到了道具，但在玩家身上找不到 PlayerSkillManager 脚本！");
+            return;
+        }
 
         switch (itemType)
         {
             case ItemType.UnlockSkill_GhostEye:
-                if (skillManager != null)
-                {
-                    skillManager.UnlockGhostEye();
-                    // 这里可以加一个获得物品的音效或UI弹窗
-                }
+                skillManager.UnlockGhostEye();
                 break;
-                
+
+            case ItemType.UnlockSkill_TimeRewind:
+                skillManager.UnlockTimeRewind();
+                break;
         }
     }
 }
